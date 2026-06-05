@@ -1,0 +1,79 @@
+# Curated evaluation set.
+#   expected_buckets : the bucket(s) a correct system should draw on (for routing + scoping)
+#   expect_terms     : lexical relevance proxy — a retrieved item is counted relevant if its
+#                      title+snippet contains at least one of these terms (case-insensitive).
+#                      This is an honest *proxy* for human relevance judgments (see RESULTS.md).
+#   multivertical    : true when the question genuinely needs both research and regulatory evidence.
+
+queries:
+  - id: q01
+    query: "grid frequency control using inverter-based resources"
+    expected_buckets: [research]
+    expect_terms: [frequency, inverter, grid, control, synchronous]
+    multivertical: false
+
+  - id: q02
+    query: "reinforcement learning for power system voltage control"
+    expected_buckets: [research]
+    expect_terms: [reinforcement, learning, voltage, control, power]
+    multivertical: false
+
+  - id: q03
+    query: "datacenter energy efficiency and cooling for AI workloads"
+    expected_buckets: [research]
+    expect_terms: [data center, datacenter, energy, cooling, workload, efficiency]
+    multivertical: false
+
+  - id: q04
+    query: "transmission interconnection rules for large loads"
+    expected_buckets: [regulatory]
+    expect_terms: [interconnection, transmission, load, rule, FERC, order]
+    multivertical: false
+
+  - id: q05
+    query: "FERC reliability and resource adequacy requirements"
+    expected_buckets: [regulatory]
+    expect_terms: [reliability, resource, adequacy, FERC, requirement, capacity]
+    multivertical: false
+
+  - id: q06
+    query: "demand response participation in wholesale electricity markets"
+    expected_buckets: [regulatory]
+    expect_terms: [demand response, wholesale, market, participation, FERC]
+    multivertical: false
+
+  - id: q07
+    query: "scheduling and orchestration in distributed GPU clusters"
+    expected_buckets: [research]
+    expect_terms: [scheduling, distributed, cluster, GPU, orchestration, training]
+    multivertical: false
+
+  - id: q08
+    query: "machine learning for short-term electricity load forecasting"
+    expected_buckets: [research]
+    expect_terms: [forecasting, load, electricity, learning, prediction]
+    multivertical: false
+
+  - id: q09
+    query: "regulatory and technical view of connecting hyperscale data centers to the grid"
+    expected_buckets: [regulatory, research]
+    expect_terms: [data center, interconnection, grid, load, capacity, reliability]
+    multivertical: true
+
+  - id: q10
+    query: "how do reliability standards and academic research treat large flexible loads"
+    expected_buckets: [regulatory, research]
+    expect_terms: [reliability, flexible load, demand, standard, grid]
+    multivertical: true
+
+  - id: q11
+    query: "energy storage participation rules and optimization research"
+    expected_buckets: [regulatory, research]
+    expect_terms: [storage, battery, market, optimization, participation]
+    multivertical: true
+
+  - id: q12
+    query: "transformer hardware accelerators for efficient inference"
+    expected_buckets: [research]
+    expect_terms: [accelerator, hardware, inference, transformer, efficient, FPGA, ASIC]
+    multivertical: false

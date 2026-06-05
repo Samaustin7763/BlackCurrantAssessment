@@ -1,0 +1,11 @@
+================================================================
+TechRadar — Evaluation Summary
+================================================================
+Corpus: 11914 docs {'practitioner': 660, 'regulatory': 1761, 'research': 9493} | index {'research': 9493, 'regulatory': 11950, 'practitioner': 660}
+
+M1 retrieval precision@8 (lexical proxy): 0.979  | bucket alignment: 0.812
+M2 bucket pre-filter purity: 1.0  (0/15 scoped searches leaked)
+M3 stale exclusion rate: 1.0  (stale in corpus=593; direct probe: 38/40 reachable, 0 leaked; query scan: 9 reachable, 0 leaked)
+M4 grounded-evidence rate: 1.0 | valid-citation rate: 1.0 | stale-flagging rate: None
+   KB-vs-web resolution split: {'kb_only': 12}
+================================================================

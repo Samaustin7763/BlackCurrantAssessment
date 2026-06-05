@@ -1,0 +1,21 @@
+# Runtime data (KB, vector store). eval/results/ and briefs/ are deliverables — keep them.
+data/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Env / secrets
+.env
+
+# Not part of the submission (the assessment prompt itself)
+AI_Engineer_TakeHome_V4.docx
+# Local harness artifact (keep .claude/mcp.json)
+.claude/scheduled_tasks.lock
+
+# OS
+.DS_Store

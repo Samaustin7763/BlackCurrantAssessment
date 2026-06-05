@@ -1,0 +1,16 @@
+# Convenience for pip users. Canonical dependency list lives in pyproject.toml.
+#   python -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e .
+pydantic>=2.6
+pyyaml>=6.0
+requests>=2.31
+feedparser>=6.0
+chromadb>=0.5.0
+sentence-transformers>=3.0
+rapidfuzz>=3.6
+python-dotenv>=1.0
+tqdm>=4.66
+mcp>=1.2.0
+groq>=0.11
+# optional extras:
+ddgs>=6.0        # web-search fallback (TECHRADAR_WEB_FALLBACK=1)
+pytest>=8.0      # tests

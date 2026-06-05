@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-06-04T20:16:25.812966+00:00",
+  "corpus": {
+    "total_documents": 11914,
+    "by_bucket": {
+      "practitioner": 660,
+      "regulatory": 1761,
+      "research": 9493
+    },
+    "index_chunks": {
+      "research": 9493,
+      "regulatory": 11950,
+      "practitioner": 660
+    }
+  },
+  "metrics": {
+    "retrieval_precision": {
+      "metric": "retrieval_precision_at_k (lexical proxy)",
+      "k": 8,
+      "macro_precision": 0.979,
+      "macro_bucket_alignment": 0.812,
+      "per_query": [
+        {
+          "id": "q01",
+          "precision": 1.0,
+          "bucket_alignment": 0.875,
+          "n": 8
+        },
+        {
+          "id": "q02",
+          "precision": 1.0,
+          "bucket_alignment": 0.75,
+          "n": 8
+        },
+        {
+          "id": "q03",
+          "precision": 1.0,
+          "bucket_alignment": 1.0,
+          "n": 8
+        },
+        {
+          "id": "q04",
+          "precision": 1.0,
+          "bucket_alignment": 0.375,
+          "n": 8
+        },
+        {
+          "id": "q05",
+          "precision": 1.0,
+          "bucket_alignment": 1.0,
+          "n": 8
+        },
+        {
+          "id": "q06",
+          "precision": 1.0,
+          "bucket_alignment": 0.5,
+          "n": 8
+        },
+        {
+          "id": "q07",
+          "precision": 1.0,
+          "bucket_alignment": 1.0,
+          "n": 8
+        },
+        {
+          "id": "q08",
+          "precision": 1.0,
+          "bucket_alignment": 0.25,
+          "n": 8
+        },
+        {
+          "id": "q09",
+          "precision": 1.0,
+          "bucket_alignment": 1.0,
+          "n": 8
+        },
+        {
+          "id": "q10",
+          "precision": 0.75,
+          "bucket_alignment": 1.0,
+          "n": 8
+        },
+        {
+          "id": "q11",
+          "precision": 1.0,
+          "bucket_alignment": 1.0,
+          "n": 8
+        },
+        {
+          "id": "q12",
+          "precision": 1.0,
+          "bucket_alignment": 1.0,
+          "n": 8
+        }
+      ]
+    },
+    "bucket_isolation": {
+      "metric": "bucket_prefilter_leakage",
+      "scoped_searches": 15,
+      "searches_with_leakage": 0,
+      "purity": 1.0,
+      "details": []
+    },
+    "stale_exclusion": {
+      "metric": "stale_exclusion",
+      "stale_docs_in_corpus": 593,
+      "query_scan": {
+        "reachable": 9,
+        "leaked": 0
+      },
+      "direct_probe": {
+        "probed": 40,
+        "reachable": 38,
+        "leaked": 0
+      },
+      "exclusion_rate": 1.0
+    },
+    "citation_grounding": {
+      "metric": "citation_grounding",
+      "briefs_evaluated": 2,
+      "grounded_evidence_rate": 1.0,
+      "valid_citation_rate": 1.0,
+      "stale_citations": 0,
+      "stale_citations_flagged": 0,
+      "stale_flagging_rate": null,
+      "kb_vs_web_resolution_split": {
+        "kb_only": 12
+      }
+    }
+  }
+}

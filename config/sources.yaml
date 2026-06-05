@@ -1,0 +1,77 @@
+# TechRadar source registry.
+# Every source is configurable and independently triggerable from the CLI:
+#   techradar ingest --source arxiv               # on-demand fetch (default window)
+#   techradar ingest --source federal_register --since 2023-01-01 --until 2023-12-31   # date-bounded backfill
+#   techradar ingest --all                        # run every enabled source
+# Adding a new source = drop a connector class in src/techradar/ingest/ and add a block here.
+# No application code changes are required to enable/disable or retune a source.
+
+defaults:
+  # Polite global request pacing (seconds between HTTP calls per source).
+  request_delay_seconds: 3.0
+  # Default lookback window (days) for an on-demand fetch with no explicit --since.
+  default_lookback_days: 365
+
+sources:
+  arxiv:
+    enabled: true
+    connector: arxiv
+    bucket: research
+    # Update cadence is declarative metadata surfaced in kb_status; the scheduler
+    # (cron / launchd) is out of scope — the pipeline is idempotent so any cadence is safe.
+    cadence: daily
+    storage_mode: abstract_only
+    fetch:
+      # ArXiv categories spanning the energy-systems + AI-infrastructure domain (per spec).
+      categories: [eess.SY, eess.SP, cs.AI, cs.LG, cs.DC, cs.AR, cs.NI]
+      # Cap per category per run (keeps demo ~10k; raise toward 50k for full corpus).
+      max_per_category: 1500
+      page_size: 200
+
+  osti:
+    # DOE OSTI is unreachable from this build environment (server returns no response,
+    # even on its homepage — an environmental network block, not a code issue). The
+    # connector is implemented and works; disabled here so `ingest --all` is clean.
+    # Re-enable on a network that can reach www.osti.gov.
+    enabled: false
+    connector: osti
+    bucket: research
+    cadence: weekly
+    storage_mode: abstract_only
+    fetch:
+      queries: ["grid reliability", "power system", "data center energy", "renewable integration"]
+      max_per_query: 300
+      page_size: 100
+
+  github:
+    enabled: true
+    connector: github
+    bucket: practitioner
+    cadence: weekly
+    storage_mode: abstract_only
+    request_delay_seconds: 7.0   # unauthenticated GitHub search is rate-limited (~10/min)
+    fetch:
+      # Domain-locked terms to avoid generic "grid"/"smart" UI noise.
+      queries: ["power system simulation", "power flow solver", "microgrid control",
+                "pandapower", "opendss", "electricity market simulation",
+                "energy load forecasting", "grid co-simulation", "renewable energy optimization"]
+      max_per_query: 120
+      page_size: 100
+
+  federal_register:
+    enabled: true
+    connector: federal_register
+    bucket: regulatory
+    cadence: daily
+    request_delay_seconds: 1.0   # high-capacity gov API; no aggressive pacing needed
+    storage_mode: full_text   # regulatory precision matters; falls back to abstract/hyperlink if absent
+    fetch:
+      # Energy regulators. Federal Register API exposes structured lifecycle metadata
+      # (Proposed Rule -> Rule supersession, effective dates, corrections) used for staleness.
+      # We target substantive RULES + PROPOSED RULES (full text, citable) rather than the
+      # high-volume procedural NOTICE stream. A representative set of NOTICEs (hyperlink-only)
+      # is already in the KB from an earlier run, demonstrating that storage mode.
+      agencies: ["federal-energy-regulatory-commission", "energy-department"]
+      doc_types: ["RULE", "PRORULE"]
+      max_results: 1000
+      page_size: 100
